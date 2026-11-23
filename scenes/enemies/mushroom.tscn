@@ -315,7 +315,7 @@ animations = [{
 size = Vector2(31, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xt71c"]
-size = Vector2(22, 12)
+size = Vector2(26, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5lga"]
 size = Vector2(22, 18)
@@ -338,7 +338,7 @@ position = Vector2(-0.166666, 11)
 shape = SubResource("RectangleShape2D_syfr7")
 
 [node name="VulnerableShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(3.17891e-07, -2.54313e-06)
+position = Vector2(3.57628e-07, 0.999999)
 shape = SubResource("RectangleShape2D_xt71c")
 
 [node name="SafeShape2D" type="CollisionShape2D" parent="."]

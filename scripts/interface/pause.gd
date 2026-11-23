@@ -69,6 +69,7 @@ func _on_resume_pressed() -> void:
 		assist_settings._on_assist_back_pressed()
 		# speedrun_panel.start_timer()
 		if Global.difficulty != previous_difficulty:
+			Global.difficulty_changed = true
 			difficulty_changed.emit(Global.world, Global.level, false, true)
 
 func _on_difficulty_pressed() -> void:
@@ -149,6 +150,7 @@ func pause_menu() -> void:
 		credits._on_credits_back_pressed()
 		Global.speedrun_timer_running = true
 		if Global.difficulty != previous_difficulty:
+			Global.difficulty_changed = true
 			difficulty_changed.emit(Global.world, Global.level, false, true)
 	else:
 		speedrun_panel.stop_timer()

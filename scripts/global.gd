@@ -3,19 +3,31 @@ extends Node
 # --------------------
 # GLOBAL STATS
 # --------------------
-var difficulty = 2
+var difficulty = 3
 var can_pause = false
 var world: int = 1	# implement different worlds later
-var level: int = 1
+var level: int = 7
 
 var bee_good_diff
 var demo_time
 var fruits = [0, 0]	# [apples, melons]
+var temp_fruits = [0, 0]
 var total_deaths = 0
-var deaths = {"spikes": 0, "snails": 0, "mushrooms": 0, "trunks": 0, "plants": 0, "bees": 0, "bossbee": 0}
+var deaths = {"spikes": 0, "snails": 0, "patrol_wood": 0, "mushrooms": 0, "trunks": 0, "plants": 0, "bees": 0, "bossbee": 0}
+
+# --------------------
+# VOICELINE FACTORS
+# --------------------
 var level_deaths = 0
 var levels_with_many_deaths = 0
 var flawless_levels = 0
+var switched_to_hard = 0
+var switched_to_extreme = 0
+var deaths_since_change = 0
+var disagreed_diff_changes = 0
+
+var difficulty_changed = false	# if chosen by player
+var domainus_diff_changed = false	# if done by Domainus/Adaptive Difficulty
 
 # --------------------
 # GLOBAL SETTINGS

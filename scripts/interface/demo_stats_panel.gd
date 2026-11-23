@@ -22,11 +22,11 @@ var milliseconds = Global.demo_time % 1000
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	diff_label.text = "    Difficulty: " + difficulties[Global.bee_good_diff]
-	apples_label.text = "    Apples: " + str(Global.fruits[0])
 	melons_label.text = "    Melons: " + str(Global.fruits[1])
 	time_label.text = "    Time: " + "%02d:%02d:%02d.%02d" % [hours, minutes, seconds, milliseconds]
 	spike_label.text = "    Spike Deaths: " + str(Global.deaths["spikes"])
 	snail_label.text = "    Snail Deaths: " + str(Global.deaths["snails"])
+	apples_label.text = "    Wood Patrol Deaths: " + str(Global.deaths["patrol_wood"])
 	mushroom_label.text = "Mushroom Deaths: " + str(Global.deaths["mushrooms"]) + "    "
 	trunk_label.text = "Trunkwalker Deaths: " + str(Global.deaths["trunks"]) + "    "
 	plant_label.text = "Plant Deaths: " + str(Global.deaths["plants"]) + "    "
