@@ -5,8 +5,6 @@
 <div align="center">
     <h1 align="center"> Universal Existence </h1>
     <p align="center">
-        A WarioWare-Inspired Demo
-        <br />
         A 2D platformer containing plenty of recurring mechanics. In a new universe created by Domainus, you are participating in the UPC (Universal Platforming Course) to prepare for an inevitable big threat that will one day attack the universe. You can go from bouncing across walking mushrooms to firing guns at angry bees. As you travel through the UPC, you'll start to slowly learn about the universe and the true meaning of existence.
         <br />
         <br />
