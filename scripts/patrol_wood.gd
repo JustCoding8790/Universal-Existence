@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_idle_timer_timeout() -> void:
 	accel_timer.wait_time = 0.4
-	print("Accelerating speed...")
+	# print("Accelerating speed...")
 	accel_timer.start()
 
 func _on_body_entered(body: Node2D) -> void:

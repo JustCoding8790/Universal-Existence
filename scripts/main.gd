@@ -24,18 +24,22 @@ func _ready() -> void:
 	await _load_level(Global.world, Global.level, true, false)
 
 func _process(_delta: float) -> void:
-	if len(voiceline_queue) > 0 and not voiceline_active:
-		voiceline_active = true
-		voice_captions.visible = true
-		print(voiceline_queue[0][0])
-		voice_captions.text = voiceline_queue[0][0]
-		await get_tree().create_timer(voiceline_queue[0][1]).timeout
-		voiceline_queue.remove_at(0)
+	if Global.voicelines_activated:
+		if len(voiceline_queue) > 0 and not voiceline_active:
+			voiceline_active = true
+			voice_captions.visible = true
+			print(voiceline_queue[0][0])
+			voice_captions.text = voiceline_queue[0][0]
+			await get_tree().create_timer(voiceline_queue[0][1]).timeout
+			voiceline_queue.remove_at(0)
+			voice_captions.visible = false
+			await get_tree().create_timer(0.25).timeout
+			voiceline_active = false
+		elif not voiceline_active:
+			voice_captions.visible = false
+	else:
 		voice_captions.visible = false
-		await get_tree().create_timer(0.25).timeout
-		voiceline_active = false
-	elif not voiceline_active:
-		voice_captions.visible = false
+		voiceline_queue.clear()
 
 # --------------------
 # LEVEL MANAGEMENT
@@ -122,7 +126,7 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 			voiceline_queue.append(["But she isn't morally good herself, though...", 2])
 		elif world_number == 1 and level_number == 14:
 			pass
-	'''elif Global.difficulty_changed:
+	elif Global.difficulty_changed:
 		if Global.domainus_diff_changed:
 			Global.disagreed_diff_changes += 1
 			if Global.disagreed_diff_changes == 1:
@@ -165,7 +169,7 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 			voiceline_queue.append(["Oh? You changed the difficulty yourself.", 1.5])
 			voiceline_queue.append(["Well, if you think it fits you then go ahead.", 2])
 		Global.difficulty_changed = false
-		Global.deaths_since_change = 0'''
+		Global.deaths_since_change = 0
 	# Fade in
 	await _fade(0.0)
 	Global.can_pause = true
@@ -229,7 +233,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 					voiceline_queue.append(["Phew...", 1])
 					voiceline_queue.append(["And I thought you'd make me late to a meeting with the council.", 2.5])
 					voiceline_queue.append(["Don't worry about what the council is for now.", 2])
-			elif Global.level_deaths <= 1 and Global.level >= 8:
+			elif Global.level_deaths <= 1 and Global.level >= 10 and Global.adaptive_dfficulty:
 				Global.flawless_levels += 1
 				if Global.flawless_levels == 1:
 					if Global.level_deaths == 0:
@@ -272,7 +276,7 @@ func _on_player_died(body, voicelines) -> void:
 		Global.domainus_diff_changed = false
 	Global.level_deaths += 1
 	Global.deaths_since_change += 1
-	if Global.level_deaths % 12 == 0 and Global.difficulty >= 1:
+	if Global.level_deaths % 12 == 0 and Global.difficulty >= 1 and Global.adaptive_dfficulty:
 		Global.levels_with_many_deaths += 1
 		Global.difficulty -= 1
 		if Global.levels_with_many_deaths == 1:

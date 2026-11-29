@@ -3,10 +3,10 @@ extends Node
 # --------------------
 # GLOBAL STATS
 # --------------------
-var difficulty = 3
+var difficulty = 2
 var can_pause = false
 var world: int = 1	# implement different worlds later
-var level: int = 7
+var level: int = 1
 
 var bee_good_diff
 var demo_time
@@ -37,4 +37,6 @@ var speedrun_timer_on = false
 var speedrun_timer_running = false
 var speedrun_off_time = 0
 var training = false
+var adaptive_dfficulty = true
+var voicelines_activated = true
 var sensitivity_multi = 1
