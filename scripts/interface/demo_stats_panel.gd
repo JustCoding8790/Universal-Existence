@@ -1,11 +1,11 @@
 extends Panel
 @onready var diff_label: Label = $LeftVBoxContainer/DiffLabel
-@onready var apples_label: Label = $LeftVBoxContainer/ApplesLabel
 @onready var melons_label: Label = $LeftVBoxContainer/MelonsLabel
 @onready var time_label: Label = $LeftVBoxContainer/TimeLabel
 
 @onready var spike_label: Label = $LeftVBoxContainer/SpikeLabel
 @onready var snail_label: Label = $LeftVBoxContainer/SnailLabel
+@onready var wood_patrol_label: Label = $LeftVBoxContainer/WoodPatrolLabel
 @onready var mushroom_label: Label = $RightVBoxContainer/MushroomLabel
 @onready var trunk_label: Label = $RightVBoxContainer/TrunkLabel
 @onready var plant_label: Label = $RightVBoxContainer/PlantLabel
@@ -26,7 +26,7 @@ func _ready() -> void:
 	time_label.text = "    Time: " + "%02d:%02d:%02d.%02d" % [hours, minutes, seconds, milliseconds]
 	spike_label.text = "    Spike Deaths: " + str(Global.deaths["spikes"])
 	snail_label.text = "    Snail Deaths: " + str(Global.deaths["snails"])
-	apples_label.text = "    Wood Patrol Deaths: " + str(Global.deaths["patrol_wood"])
+	wood_patrol_label.text = "    Wood Patrol Deaths: " + str(Global.deaths["patrol_wood"])
 	mushroom_label.text = "Mushroom Deaths: " + str(Global.deaths["mushrooms"]) + "    "
 	trunk_label.text = "Trunkwalker Deaths: " + str(Global.deaths["trunks"]) + "    "
 	plant_label.text = "Plant Deaths: " + str(Global.deaths["plants"]) + "    "

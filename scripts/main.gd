@@ -11,6 +11,8 @@ var voiceline_queue = []
 
 var current_level_root: Node = null
 
+var failsafe_level = -1	# prevent multiple collisions of the exit from skipping more than 1 level
+
 signal reset_gravity
 
 # Called when the node enters the scene tree for the first time.
@@ -65,7 +67,12 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 	
 	# Change level
 	var level_path = "res://scenes/levels/level_%s-%s_%s.tscn" % [world_number, level_number, Global.difficulty]
-	current_level_root = load(level_path).instantiate()
+	var packed_scene = load(level_path) as PackedScene
+	if packed_scene == null:
+		push_error("WHY DOES IT NOT WORK RAHHHH (load failed)" + level_path)
+		return
+
+	current_level_root = packed_scene.instantiate()
 	add_child(current_level_root)
 	current_level_root.name = "LevelRoot"
 	_setup_level(current_level_root)
@@ -124,7 +131,7 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 			bgm_player.play()
 			voiceline_queue.append(["Bee Good will serve to you a good challenge.", 2])
 			voiceline_queue.append(["But she isn't morally good herself, though...", 2])
-		elif world_number == 1 and level_number == 14:
+		elif world_number == 1 and level_number == 15:
 			pass
 	elif Global.difficulty_changed:
 		if Global.domainus_diff_changed:
@@ -219,7 +226,8 @@ func _on_exit_body_entered(body: Node2D) -> void:
 		if Global.training:
 			body.can_move = false
 			await _load_level(Global.world, Global.level, false, true)
-		else:
+		elif failsafe_level == -1:
+			failsafe_level = Global.level
 			# print(body.name)
 			Global.level += 1
 			for i in range(len(Global.temp_fruits)):
@@ -269,6 +277,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 				Global.domainus_diff_changed = true
 			Global.level_deaths = 0
 			await _load_level(Global.world, Global.level, false, false)
+			failsafe_level = -1
 
 func _on_player_died(body, voicelines) -> void:
 	body.die()

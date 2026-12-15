@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://er4ktd8mdl25"]
 
-[ext_resource type="Script" path="res://scenes/interface/credits.gd" id="1_j5uiy"]
+[ext_resource type="Script" path="res://scripts/interface/credits.gd" id="1_j5uiy"]
 [ext_resource type="FontFile" uid="uid://ddq3lv0w6gjtr" path="res://assets/fonts/Quantico-Bold.ttf" id="2_tiyu1"]
 [ext_resource type="FontFile" uid="uid://beygpdo3u8bl0" path="res://assets/fonts/Quantico-Regular.ttf" id="3_527ob"]
 [ext_resource type="FontFile" uid="uid://bdrntb82danr4" path="res://assets/fonts/Square-Black.ttf" id="4_hdjmr"]

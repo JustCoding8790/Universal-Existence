@@ -495,7 +495,7 @@ theme_override_font_sizes/font_size = 18
 text = "    Snail Deaths: ???    "
 vertical_alignment = 1
 
-[node name="ApplesLabel" type="Label" parent="InfoText/DemoPanel/LeftVBoxContainer"]
+[node name="WoodPatrolLabel" type="Label" parent="InfoText/DemoPanel/LeftVBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x2d1k")
 theme_override_font_sizes/font_size = 18

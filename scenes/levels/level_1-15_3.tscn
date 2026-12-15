@@ -468,13 +468,6 @@ theme_override_font_sizes/font_size = 18
 text = "    Difficulty: ???"
 vertical_alignment = 1
 
-[node name="ApplesLabel" type="Label" parent="InfoText/DemoPanel/LeftVBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_do7hy")
-theme_override_font_sizes/font_size = 18
-text = "    Apples: ???"
-vertical_alignment = 1
-
 [node name="MelonsLabel" type="Label" parent="InfoText/DemoPanel/LeftVBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_do7hy")
@@ -501,6 +494,13 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("5_do7hy")
 theme_override_font_sizes/font_size = 18
 text = "    Snail Deaths: ???    "
+vertical_alignment = 1
+
+[node name="WoodPatrolLabel" type="Label" parent="InfoText/DemoPanel/LeftVBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_do7hy")
+theme_override_font_sizes/font_size = 18
+text = "    Wood Patrol Deaths: ???"
 vertical_alignment = 1
 
 [node name="RightVBoxContainer" type="VBoxContainer" parent="InfoText/DemoPanel"]
