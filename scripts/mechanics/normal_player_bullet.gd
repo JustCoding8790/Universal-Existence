@@ -12,7 +12,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if direction == 2 or direction == -2:
-		global_position.y -= direction * (SPEED / 2) * delta
+		global_position.y -= direction * (SPEED / 2.0) * delta
 	else:
 		global_position.x += direction * SPEED * delta
 

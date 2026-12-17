@@ -1,6 +1,5 @@
 extends Control
 @onready var fade: ColorRect = $MainMenuFade
-@onready var settings_menu: Panel = $Settings
 @onready var stars_bg: TextureRect = $StarsBackground
 
 @onready var start_game_button: Button = $MarginContainer/VBoxContainer2/MarginContainer/VBoxContainer/StartGameButton
@@ -14,7 +13,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func _on_start_game_button_pressed() -> void:
@@ -31,7 +30,6 @@ func _on_settings_menu_button_pressed() -> void:
 	start_game_button.disabled = true
 	settings_menu_button.disabled = true
 	quit_button.disabled = true
-	settings_menu.open()
 
 func _on_quit_button_pressed() -> void:
 	start_game_button.disabled = true

@@ -1,6 +1,6 @@
 [gd_scene load_steps=32 format=3 uid="uid://m1mocafm0mxc"]
 
-[ext_resource type="Script" path="res://scripts/patrol_wood.gd" id="1_1kc3o"]
+[ext_resource type="Script" path="res://scripts/enemies/patrol_wood.gd" id="1_1kc3o"]
 [ext_resource type="Texture2D" uid="uid://dvgx5bxc4exnp" path="res://assets/images/enemies/patrol_wood/Bottom Hit (54x52).png" id="1_quv46"]
 [ext_resource type="Texture2D" uid="uid://d0ewyvam4cnkb" path="res://assets/images/enemies/patrol_wood/Idle.png" id="2_p57hy"]
 [ext_resource type="Texture2D" uid="uid://b46osncrudr05" path="res://assets/images/enemies/patrol_wood/Left Hit (54x52).png" id="3_fohdi"]

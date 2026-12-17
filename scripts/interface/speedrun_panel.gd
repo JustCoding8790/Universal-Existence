@@ -13,8 +13,11 @@ func _ready():
 func _process(_delta):
 	if Global.speedrun_timer_running and Global.player_moved:
 		elapsed_ms = Time.get_ticks_msec() - Global.speedrun_off_time
+		@warning_ignore("integer_division")
 		hours = elapsed_ms / 3600000
+		@warning_ignore("integer_division")
 		minutes = (elapsed_ms % 3600000) / 60000
+		@warning_ignore("integer_division")
 		seconds = (elapsed_ms % 60000) / 1000
 		milliseconds = elapsed_ms % 1000
 	else:
