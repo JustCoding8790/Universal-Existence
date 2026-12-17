@@ -854,7 +854,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_2uumm")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2uumm")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_2uumm")
 theme_override_styles/normal = SubResource("StyleBoxFlat_2uumm")
-text = "Exit"
+text = "Back"
 
 [node name="VersionPanel" type="Panel" parent="PauseLayer/Settings"]
 layout_mode = 1
