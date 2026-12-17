@@ -3,6 +3,7 @@ extends Node2D
 @onready var fade: ColorRect = $HUD/Fade
 @onready var voice_captions: Label = $HUD/VoiceCaptions
 @onready var bgm_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var main_menu: Control = $"HUD/Main Menu"
 
 var score: int = 0
 var prev_score: int = 0
@@ -23,6 +24,7 @@ func _ready() -> void:
 	AudioServer.set_bus_volume_db(3, linear_to_db(0.75))
 	fade.modulate.a = 1.0
 	current_level_root = get_node("LevelRoot")
+	main_menu.game_start.connect(start_game)
 	await _load_level(Global.world, Global.level, true, false)
 
 func _process(_delta: float) -> void:
@@ -220,6 +222,10 @@ func _setup_level(level_root: Node) -> void:
 # --------------------
 # SIGNAL HANDLERS
 # --------------------
+
+func start_game() -> void:
+	Global.level += 1
+	await _load_level(Global.world, Global.level, false, false)
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

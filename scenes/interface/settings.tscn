@@ -475,6 +475,8 @@ libraries = {
 "": SubResource("AnimationLibrary_8lcb0")
 }
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [connection signal="value_changed" from="LeftMarginContainer2/VBoxContainer/AudioVBox/MasterVBox/MasterSlider" to="LeftMarginContainer2/VBoxContainer/AudioVBox" method="_on_master_slider_value_changed"]
 [connection signal="value_changed" from="LeftMarginContainer2/VBoxContainer/AudioVBox/MusicVBox/MusicSlider" to="LeftMarginContainer2/VBoxContainer/AudioVBox" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="LeftMarginContainer2/VBoxContainer/AudioVBox/SoundVBox/SoundSlider" to="LeftMarginContainer2/VBoxContainer/AudioVBox" method="_on_sound_slider_value_changed"]

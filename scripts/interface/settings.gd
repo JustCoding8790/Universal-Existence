@@ -8,6 +8,10 @@ extends Panel
 @onready var voice_slider: HSlider = $LeftMarginContainer2/VBoxContainer/AudioVBox/VoiceVBox/VoiceSlider
 @onready var settings_exit: Button = $Exit2
 
+@onready var controller_settings: Control = $ControllerSettings
+@onready var assist_settings: Panel = $AssistSettings
+@onready var credits: Panel = $Credits
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -17,7 +21,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func _on_settings_pressed() -> void:
+func settings_open() -> void:
 	settings_menu.visible = true
 	master_slider.grab_focus()
 	master_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
@@ -33,3 +37,12 @@ func _on_settings_exit_pressed() -> void:
 	settings_player.play("close")
 	await settings_player.animation_finished
 	settings_menu.visible = false
+
+func _on_controller_pressed() -> void:
+	controller_settings.settings_open()
+
+func _on_features_pressed() -> void:
+	assist_settings.assist_open()
+
+func _on_credits_pressed() -> void:
+	credits.credits_open()
