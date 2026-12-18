@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
 # LEVEL MANAGEMENT
 # --------------------
 
-func _load_level(world_number: int, level_number: int, first_load: bool, reset_score: bool) -> void:
+func _load_level(world_number: int, level_number: int, first_load: bool, reset_score: bool, secret_letter: String="") -> void:
 	# Prevent pausing during loading
 	Global.can_pause = false
 	
@@ -68,7 +68,7 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 		current_level_root.queue_free()
 	
 	# Change level
-	var level_path = "res://scenes/levels/level_%s-%s_%s.tscn" % [world_number, level_number, Global.difficulty]
+	var level_path = "res://scenes/levels/level_%s-%s%s_%s.tscn" % [world_number, level_number, secret_letter, Global.difficulty]
 	var packed_scene = load(level_path) as PackedScene
 	if packed_scene == null:
 		push_error("WHY DOES IT NOT WORK RAHHHH (load failed)" + level_path)
@@ -124,9 +124,13 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 		elif world_number == 1 and level_number == 12:
 			voiceline_queue.append(["In the real Natural Fields, everyone likes to get lost in the flowery maze.", 3])
 			voiceline_queue.append(["Unfortunately, this level is a very bad impression of that...", 2.5])
-		elif world_number == 1 and level_number == 13:
+		elif world_number == 1 and level_number == 13 and secret_letter == "":
 			voiceline_queue.append(["You better defeat all those plants and bees.", 2])
 			voiceline_queue.append(["Or just use a mushroom. Bee careful out there!", 2.5])
+		elif world_number == 1 and level_number == 13 and secret_letter == "A":
+			voiceline_queue.append(["Wait a minute...", 1])
+			voiceline_queue.append(["You aren't supposed to be here!", 1.5])
+			voiceline_queue.append(["Now the bees of the Artifical Hive are going to chase you!", 2.5])
 		elif world_number == 1 and level_number == 14:
 			bgm_player.stream = load("res://assets/audio/music/boss_bee_good.ogg")
 			bgm_player.volume_db = -27
@@ -193,6 +197,10 @@ func _setup_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
+	
+	var secret_exit = level_root.get_node_or_null("SecretExit")
+	if secret_exit:
+		secret_exit.body_entered.connect(_on_secret_exit_body_entered)
 	
 	# Connect traps
 	var traps = level_root.get_node_or_null("Traps")
@@ -284,6 +292,14 @@ func _on_exit_body_entered(body: Node2D) -> void:
 			Global.level_deaths = 0
 			await _load_level(Global.world, Global.level, false, false)
 			failsafe_level = -1
+
+func _on_secret_exit_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		if Global.training:
+			body.can_move = false
+			await _load_level(Global.world, Global.level, false, true)
+		else:
+			await _load_level(Global.world, Global.level, false, false, "A")
 
 func _on_player_died(body, voicelines) -> void:
 	body.die()
