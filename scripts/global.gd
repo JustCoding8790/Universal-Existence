@@ -3,10 +3,11 @@ extends Node
 # --------------------
 # GLOBAL STATS
 # --------------------
-var difficulty = 2
+var difficulty = 0
 var can_pause = false
 var world: int = 1	# implement different worlds later
-var level: int = 12
+var level: int = 13
+var secret_letter = ""
 
 var bee_good_diff
 var demo_time

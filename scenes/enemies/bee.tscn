@@ -206,6 +206,9 @@ size = Vector2(18, 26)
 [node name="BadBee" type="Area2D"]
 script = ExtResource("1_ohwyu")
 metadata/Patrol_Time = 2.0
+metadata/Shoot_Time = 0.0
+metadata/Speed = 0.0
+metadata/HP_Handicap = 0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1

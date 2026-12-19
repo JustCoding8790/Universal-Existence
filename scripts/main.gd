@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
 # LEVEL MANAGEMENT
 # --------------------
 
-func _load_level(world_number: int, level_number: int, first_load: bool, reset_score: bool, secret_letter: String="") -> void:
+func _load_level(world_number: int, level_number: int, first_load: bool, reset_score: bool) -> void:
 	# Prevent pausing during loading
 	Global.can_pause = false
 	
@@ -68,7 +68,7 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 		current_level_root.queue_free()
 	
 	# Change level
-	var level_path = "res://scenes/levels/level_%s-%s%s_%s.tscn" % [world_number, level_number, secret_letter, Global.difficulty]
+	var level_path = "res://scenes/levels/level_%s-%s%s_%s.tscn" % [world_number, level_number, Global.secret_letter, Global.difficulty]
 	var packed_scene = load(level_path) as PackedScene
 	if packed_scene == null:
 		push_error("WHY DOES IT NOT WORK RAHHHH (load failed)" + level_path)
@@ -124,10 +124,10 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 		elif world_number == 1 and level_number == 12:
 			voiceline_queue.append(["In the real Natural Fields, everyone likes to get lost in the flowery maze.", 3])
 			voiceline_queue.append(["Unfortunately, this level is a very bad impression of that...", 2.5])
-		elif world_number == 1 and level_number == 13 and secret_letter == "":
+		elif world_number == 1 and level_number == 13 and Global.secret_letter == "":
 			voiceline_queue.append(["You better defeat all those plants and bees.", 2])
 			voiceline_queue.append(["Or just use a mushroom. Bee careful out there!", 2.5])
-		elif world_number == 1 and level_number == 13 and secret_letter == "A":
+		elif world_number == 1 and level_number == 13 and Global.secret_letter == "A":
 			voiceline_queue.append(["Wait a minute...", 1])
 			voiceline_queue.append(["You aren't supposed to be here!", 1.5])
 			voiceline_queue.append(["Now the bees of the Artifical Hive are going to chase you!", 2.5])
@@ -241,6 +241,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 			body.can_move = false
 			await _load_level(Global.world, Global.level, false, true)
 		elif failsafe_level == -1:
+			Global.secret_letter = ""
 			failsafe_level = Global.level
 			# print(body.name)
 			Global.level += 1
@@ -299,7 +300,8 @@ func _on_secret_exit_body_entered(body: Node2D) -> void:
 			body.can_move = false
 			await _load_level(Global.world, Global.level, false, true)
 		else:
-			await _load_level(Global.world, Global.level, false, false, "A")
+			Global.secret_letter = "A"
+			await _load_level(Global.world, Global.level, false, false)
 
 func _on_player_died(body, voicelines) -> void:
 	body.die()

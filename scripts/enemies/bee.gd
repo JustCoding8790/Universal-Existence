@@ -21,12 +21,12 @@ signal player_died
 func _ready() -> void:
 	if "Flip" in self.name:
 		direction *= -1
-	speed = randi_range(speeds[Global.difficulty] - 10, speeds[Global.difficulty] + 10)
+	reset_speed()
 	patrol_timer.wait_time = bee.get_meta("Patrol_Time")
-	shooting_timer.wait_time = randf_range(min_shoot_intervals[Global.difficulty], max_shoot_intervals[Global.difficulty])
 	patrol_timer.start()
+	reset_shoot_time()
 	shooting_timer.start()
-	health = hp_amounts[Global.difficulty]
+	health = hp_amounts[Global.difficulty] + get_meta("HP_Handicap")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -56,13 +56,13 @@ func _on_shooting_timer_timeout() -> void:
 	bullet.visible = true
 	animated_sprite_2d.animation = "idle"
 	animated_sprite_2d.play()
-	shooting_timer.wait_time = randf_range(min_shoot_intervals[Global.difficulty], max_shoot_intervals[Global.difficulty])
+	reset_shoot_time()
 	shooting_timer.start()
 	# print("Projectile spawned")
 
 func _on_patrol_timer_timeout() -> void:
 	direction *= -1
-	speed = randi_range(speeds[Global.difficulty] - 25, speeds[Global.difficulty] + 25)
+	reset_speed()
 	patrol_timer.start()
 
 func _on_body_entered(body: Node2D) -> void:
@@ -110,3 +110,15 @@ func bullet_shot_player(body) -> void:
 		voicelines.append(["But honestly, we might need to downgrade the difficulty.", 3])
 		voicelines.append(["Hmmm, let me think...", 2])
 	player_died.emit(body, voicelines)
+
+func reset_shoot_time() -> void:
+	if get_meta("Shoot_Time") == 0:
+		shooting_timer.wait_time = randf_range(min_shoot_intervals[Global.difficulty], max_shoot_intervals[Global.difficulty])
+	else:
+		shooting_timer.wait_time = get_meta("Shoot_Time")
+
+func reset_speed() -> void:
+	if get_meta("Speed") == 0:
+		speed = randi_range(speeds[Global.difficulty] - 10, speeds[Global.difficulty] + 10)
+	else:
+		speed = get_meta("Speed")
