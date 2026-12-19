@@ -104,7 +104,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Main Menu" parent="HUD" instance=ExtResource("5_2nqni")]
-visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_vt1jn")

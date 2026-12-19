@@ -4,11 +4,15 @@
 <br />
 <div align="center">
     <h1 align="center"> Universal Existence </h1>
+    <h2 align="center"> Currently on Version 1.3 </h2>
     <p align="center">
         A 2D platformer containing plenty of recurring mechanics. In a new universe created by Domainus, you are participating in the UPC (Universal Platforming Course) to prepare for an inevitable big threat that will one day attack the universe. You can go from bouncing across walking mushrooms to firing guns at angry bees. As you travel through the UPC, you'll start to slowly learn about the universe and the true meaning of existence.
         <br />
         <br />
         <a href="https://justcoding8790.itch.io/universal-existence">Play Universal Existence Now On Itch.io</a>
+        <br />
+        <br />
+        Playable in your web browser or via downloads for Windows and Linux (x86_64, x86_32, arm64, arm32). Check itch.io for the downloads.
         <br />
         <br />
         <a href="https://pixelfrog-assets.itch.io/pixel-adventure-1">CC0 Assets I Used Are Here</a>
@@ -42,6 +46,9 @@
         Jump Button (x2) = Double-Jump
         <br />
         Menu Button = Open Pause Menu
+        <br />
+        <br />
+        XBOX Controller is the only controller guarenteed to work. If you have tried playing the game with another controller, put your experience in the comments section in itch.io.
     </p>
     <h2 align="center"> Credits </h2>
     <p align="center">
@@ -58,6 +65,6 @@
         Made for Hack Club's Stardance event.
         <br />
         <br />
-        Playtesters: dinkyee, Cats, Eclipseus8, Nao, oorangjuice_62060
+        V1 Playtesters: dinkyee, Cats, Eclipseus8, Nao, oorangjuice_62060
     </p>
 </div>
