@@ -3,9 +3,15 @@ extends CharacterBody2D
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 @onready var death_sound: AudioStreamPlayer2D = $DeathSound
 @onready var main: Node2D = $"../.."
+@onready var level_root: Node2D = $".."
+
 @onready var shooting_timer: Timer = $ShootingTimer
 @onready var projectile = load("res://scenes/mechanics/normal_player_bullet.tscn")
+
+@onready var ice_speed_timer: Timer = $IceSpeedTimer
 # @onready var floor_cast: ShapeCast2D = $FloorShapeCast2D
+
+var on_ice = false
 
 var SPEED = 150.0
 var JUMP_VELOCITY = -315.0
@@ -17,6 +23,7 @@ const COYOTE_TIME = 2
 var jump_multiplier = 1
 var gravity_multiplier = 1
 var direction
+var prev_direction
 
 var jump_count = 0
 var double_jump_anim_playing = false
@@ -34,6 +41,7 @@ var shoot_dir = ""
 func _ready() -> void:
 	# Connect main
 	main.reset_gravity.connect(_reset_vertical_gravity)
+	# Connect ice layer
 
 func jump_boost() -> void:
 	velocity.y = JUMP_VELOCITY * self.scale.x * 1.35
@@ -106,6 +114,13 @@ func _physics_process(delta: float) -> void:
 			if not Global.player_moved:
 				Global.player_moved = true
 				Global.speedrun_timer_running = true
+			ice_speed_timer.wait_time = 1.5
+			ice_speed_timer.start()
+		elif on_ice and is_on_floor() and ice_speed_timer.time_left > 0:
+			if animated_sprite_2d.flip_h:
+				velocity.x = min(0.6666 * ice_speed_timer.time_left * SPEED * self.scale.x, -1 * ice_speed_timer.time_left * SPEED * self.scale.x * Global.sensitivity_multi)
+			else:
+				velocity.x = min(0.6666 * ice_speed_timer.time_left * SPEED * self.scale.x, 1 * ice_speed_timer.time_left  * SPEED * self.scale.x * Global.sensitivity_multi)
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED * self.scale.x)
 		move_and_slide()
@@ -130,6 +145,7 @@ func _reset_vertical_gravity() -> void:
 	jump_multiplier = 1 - (self.scale.x - 1.75)/2
 	if self.scale.x == 2:
 		jump_multiplier += 0.125
+
 # --------------------
 # SHOOTING
 # --------------------
@@ -161,3 +177,15 @@ func _on_shooting_timer_timeout() -> void:
 			bullet.rotation = deg_to_rad(-90)
 		# bullet.visible = true
 		shooting_timer.start()
+
+# --------------------
+# 
+# --------------------
+
+func _on_ice_detection_body_entered(body: Node2D) -> void:
+	if body.name == "IceMapLayer":
+		on_ice = true
+
+func _on_ice_detection_body_exited(body: Node2D) -> void:
+	if body.name == "IceMapLayer":
+		on_ice = false

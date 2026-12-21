@@ -38,6 +38,6 @@ func _on_body_entered(body: Node2D) -> void:
 			voicelines.append(["Fun fact: these snails are actually from Fantasy Isles.", 2.5])
 			voicelines.append(["You'll encounter them there too.", 1.5])
 		player_died.emit(body, voicelines)
-	elif body.name == "TileMapLayer" or body.name == "CollisionShape2D":
+	elif body.name == "TileMapLayer" or body.name == "IceMapLayer" or body.name == "CollisionShape2D":
 		direction *= -1
 		animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h

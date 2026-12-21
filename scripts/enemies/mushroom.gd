@@ -47,7 +47,7 @@ func _on_body_shape_entered(_body_rid: RID, body: Node2D, _body_shape_index: int
 				voicelines.append(["I forgot where I hid it.", 1.5])
 				voicelines.append(["Definitely not in Natural Fields, though, that's for sure.", 2.5])
 			player_died.emit(body, voicelines)
-		elif body.name == "TileMapLayer":
+		elif body.name == "TileMapLayer" or body.name == "IceMapLayer":
 			direction *= -1
 			animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
 	elif hit_shape_node == vulnerable_shape_2d:

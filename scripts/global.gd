@@ -6,8 +6,9 @@ extends Node
 var difficulty = 2
 var can_pause = false
 var world: int = 1	# implement different worlds later
-var level: int = 0
-var secret_letter = ""
+var level: int = 1
+var secret_letter = "A"
+var secret_letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 
 var bee_good_diff
 var demo_time
@@ -15,6 +16,7 @@ var fruits = [0, 0]	# [apples, melons]
 var temp_fruits = [0, 0]
 var total_deaths = 0
 var deaths = {"spikes": 0, "snails": 0, "patrol_wood": 0, "mushrooms": 0, "trunks": 0, "plants": 0, "bees": 0, "bossbee": 0}
+var last_secret_letters = {1: "D", 13: "A"}
 
 # --------------------
 # VOICELINE FACTORS
