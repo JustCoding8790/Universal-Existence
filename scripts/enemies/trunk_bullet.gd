@@ -18,7 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and body.alive:
 		player_shot.emit(body)
 		queue_free()
-	elif body.name == "TileMapLayer":
+	elif "MapLayer" in body.name:
 		queue_free()
 
 func _on_lifetime_timeout() -> void:

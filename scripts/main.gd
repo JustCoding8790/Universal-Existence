@@ -95,6 +95,12 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 			voiceline_queue.append(["Wow! I haven't seen snow in years!", 2.5])
 			voiceline_queue.append(["Anyways, the snow isn't going to be sticking around Natural Fields for long.", 3.5])
 			voiceline_queue.append(["So better enjoy your time here!", 2])
+		elif world_number == 1 and level_number == 1 and Global.secret_letter == "C":
+			voiceline_queue.append(["Ah yes, the near-immortal Frostshrooms!", 2.5])
+			voiceline_queue.append(["Be careful of where you jump!", 2])
+		elif world_number == 1 and level_number == 1 and Global.secret_letter == "B":
+			voiceline_queue.append(["Who's ready for a snowball fight?!", 2])
+			voiceline_queue.append(["Or, well, a 1v6 snowball fight...", 2.5])
 		elif world_number == 1 and level_number == 2:
 			voiceline_queue.append(["Ever heard of jumping while you fall?", 2])
 			voiceline_queue.append(["Try it out!", 1])
@@ -307,7 +313,7 @@ func _on_secret_exit_body_entered(body: Node2D) -> void:
 			if Global.secret_letter == "":
 				Global.secret_letter = "A"
 			else:
-				Global.secret_letter = Global.secret_letters[Global.secret_letters.index(Global.secret_letter) + 1]
+				Global.secret_letter = Global.secret_letters[Global.secret_letters.find(Global.secret_letter) + 1]
 			await _load_level(Global.world, Global.level, false, false)
 
 func _on_player_died(body, voicelines) -> void:

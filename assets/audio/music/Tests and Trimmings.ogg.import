@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dryhjcyxs3hr2"
+path="res://.godot/imported/Tests and Trimmings.ogg-5a8f305680b2352eb1a599f8562053a9.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/Tests and Trimmings.ogg"
+dest_files=["res://.godot/imported/Tests and Trimmings.ogg-5a8f305680b2352eb1a599f8562053a9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -545,7 +545,7 @@ offset_right = 180.0
 offset_bottom = 60.0
 theme_override_fonts/font = ExtResource("6_40t4p")
 theme_override_font_sizes/font_size = 15
-text = "4 levels to go...
+text = "2 levels to go...
 GOOD LUCK!"
 horizontal_alignment = 1
 vertical_alignment = 1

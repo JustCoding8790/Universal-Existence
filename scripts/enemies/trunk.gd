@@ -71,7 +71,7 @@ func _on_body_entered(body: Node2D) -> void:
 			voicelines.append(["I respect their boundaries.", 1.5])
 			voicelines.append(["But, of course, they get in the way of things.", 2.5])
 		player_died.emit(body, voicelines)
-	elif body.name == "TileMapLayer" or body.name == "IceMapLayer":
+	elif "MapLayer" in body.name:
 		direction *= -1
 		animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
 

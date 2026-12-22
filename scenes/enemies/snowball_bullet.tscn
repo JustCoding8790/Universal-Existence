@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjhu5fu0h8o2t"]
+
+[ext_resource type="Script" path="res://scripts/enemies/snowball_bullet.gd" id="1_4ggl7"]
+[ext_resource type="Texture2D" uid="uid://b00slsgkrluxi" path="res://assets/images/tilemap/Ice Particle.png" id="2_8kpiu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ajhq"]
+radius = 4.0
+
+[node name="Snowball Bullet" type="Area2D"]
+script = ExtResource("1_4ggl7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_8kpiu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6ajhq")
+
+[node name="Lifetime" type="Timer" parent="."]
+wait_time = 15.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
