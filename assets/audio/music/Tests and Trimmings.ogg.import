@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/Tests and Trimmings.ogg-5a8f305680b2352eb1a59
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
-beat_count=0
+loop=true
+loop_offset=0.0
+bpm=108.0
+beat_count=170
 bar_beats=4

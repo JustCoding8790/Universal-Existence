@@ -27,6 +27,7 @@ script = ExtResource("1_jc2ud")
 metadata/Survival_Time = 10
 
 [node name="TimerLabel" type="Label" parent="."]
+layout_mode = 0
 offset_right = 180.0
 offset_bottom = 60.0
 theme_override_fonts/font = ExtResource("1_y4aqy")
