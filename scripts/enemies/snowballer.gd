@@ -57,23 +57,16 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and body.alive and self_alive:
 		var voicelines = []
 		Global.deaths["plants"] += 1
-		if Global.deaths["plants"] == 2:
-			voicelines.append(["They're tanky, but they can't hold out forever.", 2.5])
-		elif Global.deaths["plants"] == 4:
-			voicelines.append(["There's a video game in our universe called Plants vs Ghosts.", 3.5])
-			voicelines.append(["I would recommend it to you, but...", 2])
-			voicelines.append(["Well, you know...", 1.5])
-			voicelines.append(["PTSD exists and stuff...", 1.5])
-		elif Global.deaths["plants"] == 7:
-			voicelines.append(["Outplanted by the plants...", 1.5])
-		elif Global.deaths["plants"] == 10:
-			voicelines.append(["Struggling with the plants still?", 1.5])
-			voicelines.append(["Well, for one thing, it's best if you shoot from far away.", 3])
-			voicelines.append(["You'll need the extra reaction time, trust me.", 2.5])
-		elif Global.deaths["plants"] == 15:
-			voicelines.append(["Just gonna mention something...", 1.5])
-			voicelines.append(["Please don't go and rip out plants outside of the UPC.", 2])
-			voicelines.append(["Or, at least, the non-harmful plants.", 2])
+		if Global.deaths["plants"] == 1:
+			voicelines.append(["That didn't even look like you were trying!", 2.5])
+			voicelines.append(["Snowballs...", 1])
+		elif Global.deaths["plants"] == 3:
+			voicelines.append(["Yes, snowballers are a variation of normal plants.", 2.5])
+			voicelines.append(["Are they worse than plants, though?", 2.5])
+			voicelines.append(["Well, I'll leave that up to you.", 2])
+		elif Global.deaths["plants"] == 5:
+			voicelines.append(["Out-snowballed by the snowballers...", 2])
+			voicelines.append(["...Did that even make sense?", 2.5])
 		player_died.emit(body, voicelines)
 
 func take_damage(damage: int) -> void:

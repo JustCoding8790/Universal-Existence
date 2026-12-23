@@ -39,10 +39,13 @@ func _on_body_shape_entered(_body_rid: RID, body: Node2D, _body_shape_index: int
 			elif Global.deaths["frostshrooms"] == 2:
 				voicelines.append(["Frostshrooms were built to last against jumpers.", 2])
 				voicelines.append(["You can thank evolution later!", 1.5])
-			elif Global.deaths["frostshrooms"] == 4:
-				voicelines.append(["You know you can just bounce on top of them to avoid being killed, right?", 4])
+			elif Global.deaths["frostshrooms"] == 3:
+				voicelines.append(["They may always exist, but so does your ability to bounce off of them.", 4])
 			elif Global.deaths["frostshrooms"] == 5:
 				voicelines.append(["Not the best icebreaker I've seen...", 2])
+			elif Global.deaths["frostshrooms"] == 5:
+				voicelines.append(["And to this day, the jumper kept dying to Frostshrooms.", 3])
+				voicelines.append(["Over and over...", 2])
 			player_died.emit(body, voicelines)
 		elif "MapLayer" in body.name:
 			direction *= -1
