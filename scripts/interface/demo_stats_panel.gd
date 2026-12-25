@@ -21,15 +21,25 @@ var milliseconds = Global.demo_time % 1000
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	diff_label.text = "    Difficulty: " + difficulties[Global.bee_good_diff]
-	melons_label.text = "    Melons: " + str(Global.fruits[1])
-	time_label.text = "    Time: " + "%02d:%02d:%02d.%02d" % [hours, minutes, seconds, milliseconds]
-	spike_label.text = "    Spike Deaths: " + str(Global.deaths["spikes"])
-	snail_label.text = "    Snail Deaths: " + str(Global.deaths["snails"])
-	wood_patrol_label.text = "    Wood Patrol Deaths: " + str(Global.deaths["patrol_wood"])
-	mushroom_label.text = "Mushroom Deaths: " + str(Global.deaths["mushrooms"]) + "    "
-	trunk_label.text = "Trunkwalker Deaths: " + str(Global.deaths["trunks"]) + "    "
-	plant_label.text = "Plant Deaths: " + str(Global.deaths["plants"]) + "    "
-	bee_label.text = "Bee Deaths: " + str(Global.deaths["bees"]) + "    "
-	bee_good_label.text = "Bee Good Deaths: " + str(Global.deaths["bossbee"]) + "    "
-	death_label.text = "Total Deaths: " + str(Global.total_deaths) + "    "
+	if Global.level == 15:
+		diff_label.text = "    Difficulty: " + difficulties[Global.bee_good_diff]
+		melons_label.text = "    Melons: " + str(Global.fruits[1])
+		time_label.text = "    Time: " + "%02d:%02d:%02d.%02d" % [hours, minutes, seconds, milliseconds]
+		spike_label.text = "    Spike Deaths: " + str(Global.deaths["spikes"])
+		snail_label.text = "    Snail Deaths: " + str(Global.deaths["snails"])
+		wood_patrol_label.text = "    Wood Patrol Deaths: " + str(Global.deaths["patrol_wood"])
+		mushroom_label.text = "Mushroom Deaths: " + str(Global.deaths["mushrooms"]) + "    "
+		trunk_label.text = "Trunkwalker Deaths: " + str(Global.deaths["trunks"]) + "    "
+		plant_label.text = "Plant Deaths: " + str(Global.deaths["plants"]) + "    "
+		bee_label.text = "Bee Deaths: " + str(Global.deaths["bees"]) + "    "
+		bee_good_label.text = "Bee Good Deaths: " + str(Global.deaths["bossbee"]) + "    "
+		death_label.text = "Total Deaths: " + str(Global.total_deaths) + "    "
+	elif Global.level == 1:
+		diff_label.text = "    Difficulty: " + difficulties[Global.bee_good_diff]
+		time_label.text = "    Time: " + "%02d:%02d:%02d.%02d" % [hours, minutes, seconds, milliseconds]
+		spike_label.text = "    Spike Deaths: " + str(Global.deaths["spikes"])
+		snail_label.text = "    Snail Deaths: " + str(Global.deaths["snails"])
+		plant_label.text = "Snowballer Deaths: " + str(Global.deaths["snowballers"]) + "    "
+		mushroom_label.text = "Frostshroom Deaths: " + str(Global.deaths["frostshrooms"]) + "    "
+		bee_good_label.text = "Bee Good Deaths: " + str(Global.deaths["bossbee"]) + "    "
+		death_label.text = "Total Deaths: " + str(Global.total_deaths) + "    "

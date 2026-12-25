@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://dqgxabi0wye28"]
+[gd_scene load_steps=14 format=4 uid="uid://64024vrbocy7"]
 
 [ext_resource type="Texture2D" uid="uid://hi0nx1ahkc8t" path="res://assets/images/backgrounds/Green.png" id="1_qql7g"]
 [ext_resource type="Texture2D" uid="uid://mgg0a477yrk" path="res://assets/images/tilemap/Terrain (16x16).png" id="2_5r6as"]

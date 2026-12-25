@@ -52,4 +52,4 @@ func _on_body_shape_entered(_body_rid: RID, body: Node2D, _body_shape_index: int
 			animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
 	elif hit_shape_node == vulnerable_shape_2d:
 		if body.name == "Player" and body.alive:
-			body.jump_boost()
+			body.jump_boost(true)

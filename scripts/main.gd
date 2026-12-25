@@ -312,8 +312,11 @@ func _on_secret_exit_body_entered(body: Node2D) -> void:
 		else:
 			if Global.secret_letter == "":
 				Global.secret_letter = "A"
+			elif Global.last_secret_letters[Global.level] == Global.secret_letter:
+				Global.secret_letter = ""
 			else:
 				Global.secret_letter = Global.secret_letters[Global.secret_letters.find(Global.secret_letter) + 1]
+			
 			await _load_level(Global.world, Global.level, false, false)
 
 func _on_player_died(body, voicelines) -> void:
@@ -349,12 +352,14 @@ func _on_boss_defeated() -> void:
 	for i in range(5):
 		increase_score(1)
 		await get_tree().create_timer(0.75).timeout
-	Global.level += 1
+	if Global.secret_letter == "":
+		Global.level += 1
+	else:
+		Global.secret_letter = Global.secret_letters[Global.secret_letters.find(Global.secret_letter) + 1]
 	await _load_level(Global.world, Global.level, false, false)
 	await bgm_player.finished
 	bgm_player.volume_db = -18
 	bgm_player.stream = load("res://assets/audio/music/hub_ambience.ogg")
-	
 	bgm_player.play()
 
 # --------------------

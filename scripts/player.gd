@@ -43,8 +43,11 @@ func _ready() -> void:
 	main.reset_gravity.connect(_reset_vertical_gravity)
 	# Connect ice layer
 
-func jump_boost() -> void:
-	velocity.y = JUMP_VELOCITY * self.scale.x * 1.35
+func jump_boost(weak=false) -> void:
+	if weak:
+		velocity.y = JUMP_VELOCITY * self.scale.x
+	else:
+		velocity.y = JUMP_VELOCITY * self.scale.x * 1.35
 	jump_sound.play()
 	jump_count = 1
 	double_jump_anim_playing = false

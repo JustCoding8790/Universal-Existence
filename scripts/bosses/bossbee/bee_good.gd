@@ -118,7 +118,7 @@ func take_damage(damage: int) -> void:
 				plant_right.animated_sprite_2d.animation = "hit"
 		animated_sprite_2d.animation = "hit"
 		await animated_sprite_2d.animation_finished
-		if scale.x > 2:
+		if scale.x > get_meta("Min_Size"):
 			var copy_diff = randf_range(10, 20)
 			var bee_copy1 = bee_good_copy.instantiate()
 			bee_copy1.position.x = global_position.x - 30
@@ -126,6 +126,7 @@ func take_damage(damage: int) -> void:
 			bee_copy1.scale.x = scale.x - 1
 			bee_copy1.scale.y = scale.y - 1
 			bee_copy1.name = "Bee Good " + str(scale.x) + str(enemies.get_meta("Enemy_Count"))
+			bee_copy1.set_meta("Min_Size", get_meta("Min_Size"))
 			bee_copy1.flip_initial_dir()
 			enemies.add_child(bee_copy1)
 			var bee_copy2 = bee_good_copy.instantiate()
@@ -134,6 +135,7 @@ func take_damage(damage: int) -> void:
 			bee_copy2.scale.x = scale.x - 1
 			bee_copy2.scale.y = scale.y - 1
 			bee_copy2.name = "Bee Good " + str(scale.x) + str(enemies.get_meta("Enemy_Count") + 1)
+			bee_copy2.set_meta("Min_Size", get_meta("Min_Size"))
 			enemies.add_child(bee_copy2)
 			enemies.set_meta("Enemy_Count", enemies.get_meta("Enemy_Count") + 2)
 			# print(bee_copy1.name)
@@ -141,7 +143,7 @@ func take_damage(damage: int) -> void:
 		animated_sprite_2d.animation = "disappear"
 		animated_sprite_2d.play()
 		await animated_sprite_2d.animation_finished
-		if scale.x <= 2 and defeated:
+		if scale.x <= get_meta("Min_Size") and defeated:
 			if Global.difficulty >= 2:
 				plant_left.queue_free()
 				plant_right.queue_free()
