@@ -1,15 +1,15 @@
 extends Panel
 @onready var diff_label: Label = $LeftVBoxContainer/DiffLabel
-@onready var melons_label: Label = $LeftVBoxContainer/MelonsLabel
+@onready var melons_label: Label
 @onready var time_label: Label = $LeftVBoxContainer/TimeLabel
 
 @onready var spike_label: Label = $LeftVBoxContainer/SpikeLabel
 @onready var snail_label: Label = $LeftVBoxContainer/SnailLabel
-@onready var wood_patrol_label: Label = $LeftVBoxContainer/WoodPatrolLabel
+@onready var wood_patrol_label: Label
 @onready var mushroom_label: Label = $RightVBoxContainer/MushroomLabel
-@onready var trunk_label: Label = $RightVBoxContainer/TrunkLabel
+@onready var trunk_label: Label
 @onready var plant_label: Label = $RightVBoxContainer/PlantLabel
-@onready var bee_label: Label = $RightVBoxContainer/BeeLabel
+@onready var bee_label: Label
 @onready var bee_good_label: Label = $RightVBoxContainer/BeeGoodLabel
 @onready var death_label: Label = $RightVBoxContainer/DeathLabel
 
@@ -22,6 +22,10 @@ var milliseconds = Global.demo_time % 1000
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Global.level == 15:
+		melons_label = $LeftVBoxContainer/MelonsLabel
+		wood_patrol_label = $RightVBoxContainer/TrunkLabel
+		trunk_label = $RightVBoxContainer/TrunkLabel
+		bee_label = $RightVBoxContainer/BeeLabel
 		diff_label.text = "    Difficulty: " + difficulties[Global.bee_good_diff]
 		melons_label.text = "    Melons: " + str(Global.fruits[1])
 		time_label.text = "    Time: " + "%02d:%02d:%02d.%02d" % [hours, minutes, seconds, milliseconds]

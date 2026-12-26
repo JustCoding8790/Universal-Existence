@@ -1,6 +1,5 @@
 extends Node2D
 
-signal bee_good_created
 signal player_defeated
 signal boss_defeated
 var emitted_defeated = false
