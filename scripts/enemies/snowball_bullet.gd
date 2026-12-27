@@ -16,14 +16,18 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	global_position.x += direction * SPEED * delta
-	global_position.y += FALL_SPEED * delta * min(15 - lifetime.time_left, 2)
+	if Global.secret_letter == "D":	
+		global_position.x += -1 * speeds[Global.difficulty] * delta
+		global_position.y += FALL_SPEED * delta
+	else:
+		global_position.x += direction * SPEED * delta
+		global_position.y += FALL_SPEED * delta * min(15 - lifetime.time_left, 2)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and body.alive:
 		player_shot.emit(body)
 		queue_free()
-	elif "MapLayer" in body.name:
+	elif "MapLayer" in body.name and not (Global.level == 1 and Global.secret_letter == "D"):
 		queue_free()
 
 func _on_lifetime_timeout() -> void:

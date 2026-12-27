@@ -105,7 +105,7 @@ func _on_body_entered(body: Node2D) -> void:
 func take_damage(damage: int) -> void:
 	hit_sound.play()
 	health -= damage
-	if health <= 0:
+	if (health <= 0 or (Global.level == 1 and Global.secret_letter == "C" and health <= 4)) and self_alive:	# removes HP for Bee Jolly
 		shooting_timer.stop()
 		self_alive = false
 		enemies.set_meta("Enemies_Left", enemies.get_meta("Enemies_Left") - 1)

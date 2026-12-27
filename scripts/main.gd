@@ -95,12 +95,12 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 			voiceline_queue.append(["Wow! I haven't seen snow in years!", 2.5])
 			voiceline_queue.append(["Anyways, the snow isn't going to be sticking around Natural Fields for long.", 3.5])
 			voiceline_queue.append(["So better enjoy your time here!", 2])
-		elif world_number == 1 and level_number == 1 and Global.secret_letter == "C":
-			voiceline_queue.append(["Ah yes, the near-immortal Frostshrooms!", 2.5])
-			voiceline_queue.append(["Be careful of where you jump!", 2])
 		elif world_number == 1 and level_number == 1 and Global.secret_letter == "B":
 			voiceline_queue.append(["Who's ready for a snowball fight?!", 2])
 			voiceline_queue.append(["Or, well, a 1v6 snowball fight...", 2.5])
+		elif world_number == 1 and level_number == 1 and Global.secret_letter == "C":
+			voiceline_queue.append(["Ah yes, the near-immortal Frostshrooms!", 2.5])
+			voiceline_queue.append(["And Bee Good seems to have become Bee Jolly!", 3])
 		elif world_number == 1 and level_number == 2:
 			voiceline_queue.append(["Ever heard of jumping while you fall?", 2])
 			voiceline_queue.append(["Try it out!", 1])
@@ -198,7 +198,7 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 	Global.can_pause = true
 
 func _setup_level(level_root: Node) -> void:
-	# Connect exit
+	# Connect pause menu
 	var pause_menu = level_root.get_node_or_null("Player").get_node_or_null("Pause")
 	if pause_menu:
 		pause_menu.difficulty_changed.connect(_load_level)
@@ -236,6 +236,12 @@ func _setup_level(level_root: Node) -> void:
 	if melons:
 		for melon in melons.get_children():
 			melon.collected.connect(increase_score.bind(2))
+	
+	# Connect falling snow
+	var snow_timer = level_root.get_node_or_null("SnowTimer")
+	if snow_timer:
+		level_root.player_died.connect(_on_player_died)
+		level_root.score_increased.connect(increase_score.bind(1))
 
 # --------------------
 # SIGNAL HANDLERS

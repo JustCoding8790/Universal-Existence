@@ -25,6 +25,7 @@ offset_bottom = 60.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_r7obk")
 script = ExtResource("1_jc2ud")
 metadata/Survival_Time = 10
+metadata/Opening_Speed = 25.0
 
 [node name="TimerLabel" type="Label" parent="."]
 layout_mode = 0

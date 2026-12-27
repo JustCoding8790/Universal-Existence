@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://gf22fs8ch2ff"]
+[gd_scene load_steps=23 format=4 uid="uid://gf22fs8ch2ff"]
 
 [ext_resource type="Texture2D" uid="uid://hi0nx1ahkc8t" path="res://assets/images/backgrounds/Green.png" id="1_6k7fp"]
 [ext_resource type="Texture2D" uid="uid://mgg0a477yrk" path="res://assets/images/tilemap/Terrain (16x16).png" id="2_e5usi"]
@@ -274,6 +274,19 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 shadow_size = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfywa"]
+bg_color = Color(4.04298e-06, 0.649753, 0.89457, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54362, 0.845585, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 5
+
 [node name="LevelRoot" type="Node2D"]
 
 [node name="TextureRect" type="TextureRect" parent="."]
@@ -344,5 +357,23 @@ theme_override_fonts/font = ExtResource("5_fop3d")
 theme_override_font_sizes/font_size = 12
 text = "On XBOX controller, use
 the A button."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoPanel3" type="Panel" parent="InfoText"]
+offset_left = 775.0
+offset_top = 437.0
+offset_right = 955.0
+offset_bottom = 497.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rfywa")
+
+[node name="InfoLabel" type="Label" parent="InfoText/InfoPanel3"]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("5_fop3d")
+theme_override_font_sizes/font_size = 15
+text = "WINTER EVENT BELOW!
+GO TO ULTRA HARD"
 horizontal_alignment = 1
 vertical_alignment = 1

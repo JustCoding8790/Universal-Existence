@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 	if survival_timer.time_left > 0:
 		timer_label.text = "DOOR UNLOCKED IN:\n" + str(floor(survival_timer.time_left))
 	if open_door_timer.time_left > 0 and timed_door:
-		timed_door.global_position.y += 25 * delta
+		timed_door.global_position.y += get_meta("Opening_Speed") * delta
 
 func _start_timer(body: Node2D) -> void:
 	if body.name == "Player" and not triggered:
