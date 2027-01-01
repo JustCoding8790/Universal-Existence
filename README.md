@@ -4,7 +4,7 @@
 <br />
 <div align="center">
     <h1 align="center"> Universal Existence </h1>
-    <h2 align="center"> Currently on Version 1.3 </h2>
+    <h2 align="center"> Currently on Version 1.4 [WINTER EVENT] </h2>
     <p align="center">
         A 2D platformer containing plenty of recurring mechanics. In a new universe created by Domainus, you are participating in the UPC (Universal Platforming Course) to prepare for an inevitable big threat that will one day attack the universe. You can go from bouncing across walking mushrooms to firing guns at angry bees. As you travel through the UPC, you'll start to slowly learn about the universe and the true meaning of existence.
         <br />
@@ -16,6 +16,13 @@
         <br />
         <br />
         <a href="https://pixelfrog-assets.itch.io/pixel-adventure-1">CC0 Assets I Used Are Here</a>
+        <br />
+        <br />
+        <img src="gameplay_screenshot.png" alt="Gameplay Screenshot">
+    </p>
+    <h2 align="center"> How to Install </h2>
+    <p align="center">
+        You can simply go to <a href="https://justcoding8790.itch.io/universal-existence">https://justcoding8790.itch.io/universal-existence</a> and play the browser version, but if you want an executable, scroll down to the Download section and download the latest version (or a previous version if you like time traveling or something). 
     </p>
     <h2 align="center"> Controls </h2>
     <h3 align="center"> Keyboard </h3>
@@ -62,9 +69,12 @@
         <br />
         <a href="https://freesound.org/s/212580/">Rain Loop by qubodup (License: Attribution 4.0)</a>
         <br />
-        Made for Hack Club's Stardance event.
+        First made in Hack Club's Stardance event and has expanded through Crescent, Battletown, and Voyage.
         <br />
         <br />
         V1 Playtesters: dinkyee, Cats, Eclipseus8, Nao, oorangjuice_62060
+        <br />
+        <br />
+        Brave Search AI was used for debugging things like the speedrun timer.
     </p>
 </div>
