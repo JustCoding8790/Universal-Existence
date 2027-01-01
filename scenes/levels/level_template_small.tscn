@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://mgg0a477yrk" path="res://assets/images/tilemap/Terrain (16x16).png" id="2_kccj7"]
 [ext_resource type="PackedScene" uid="uid://ldm0v4kbtmkv" path="res://scenes/player.tscn" id="3_52qx2"]
 [ext_resource type="Texture2D" uid="uid://buv4meb8e877q" path="res://assets/images/tilemap/Checkpoint (Flag Idle)(64x64).png" id="4_rf5dr"]
-[ext_resource type="FontFile" uid="uid://ddq3lv0w6gjtr" path="res://assets/fonts/Quantico-Bold.ttf" id="5_ymfk5"]
+[ext_resource type="PackedScene" uid="uid://4n4wqev8fey0" path="res://scenes/traps/spikes.tscn" id="5_l1fuf"]
+[ext_resource type="PackedScene" uid="uid://dapdktb8rxqhl" path="res://scenes/collectibles/apple.tscn" id="6_l1op7"]
+[ext_resource type="PackedScene" uid="uid://cjydfbr4fu606" path="res://scenes/collectibles/melon.tscn" id="7_w8cyj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iurch"]
 texture = ExtResource("2_kccj7")
@@ -384,32 +386,6 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cnj25"]
 size = Vector2(36, 163.5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgdyi"]
-bg_color = Color(4.04298e-06, 0.649753, 0.89457, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.54362, 0.845585, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_size = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0iav"]
-bg_color = Color(4.04298e-06, 0.649753, 0.89457, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.54362, 0.845585, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_size = 5
-
 [node name="LevelRoot" type="Node2D"]
 
 [node name="TextureRect" type="TextureRect" parent="."]
@@ -445,40 +421,32 @@ frame_progress = 0.888598
 position = Vector2(1210, 238.75)
 shape = SubResource("RectangleShape2D_cnj25")
 
-[node name="InfoText" type="CanvasLayer" parent="."]
+[node name="Traps" type="Node2D" parent="."]
 
-[node name="InfoPanel" type="Panel" parent="InfoText"]
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 190.0
-offset_bottom = 70.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_rgdyi")
+[node name="Spikes" parent="Traps" instance=ExtResource("5_l1fuf")]
+position = Vector2(274, 368)
+scale = Vector2(2, 2)
 
-[node name="InfoLabel" type="Label" parent="InfoText/InfoPanel"]
-layout_mode = 0
-offset_right = 180.0
-offset_bottom = 60.0
-theme_override_fonts/font = ExtResource("5_ymfk5")
-theme_override_font_sizes/font_size = 15
-text = "Jump = W/Space/Up
-Double Jump = Jump x2"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Spikes2" parent="Traps" instance=ExtResource("5_l1fuf")]
+position = Vector2(296, 368)
+scale = Vector2(2, 2)
 
-[node name="InfoPanel2" type="Panel" parent="InfoText"]
-offset_left = 20.0
-offset_top = 62.0
-offset_right = 170.0
-offset_bottom = 107.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_n0iav")
+[node name="Apples" type="Node2D" parent="."]
 
-[node name="InfoLabel" type="Label" parent="InfoText/InfoPanel2"]
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 45.0
-theme_override_fonts/font = ExtResource("5_ymfk5")
-theme_override_font_sizes/font_size = 12
-text = "On XBOX controller, use
-the A button."
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Apple" parent="Apples" instance=ExtResource("6_l1op7")]
+position = Vector2(304, 255)
+scale = Vector2(2, 2)
+
+[node name="Apple2" parent="Apples" instance=ExtResource("6_l1op7")]
+position = Vector2(928, 127)
+scale = Vector2(2, 2)
+
+[node name="Apple3" parent="Apples" instance=ExtResource("6_l1op7")]
+position = Vector2(1057, 319)
+scale = Vector2(2, 2)
+
+[node name="Melons" type="Node2D" parent="."]
+
+[node name="Melon" parent="Melons" instance=ExtResource("7_w8cyj")]
+position = Vector2(640, 511)
+scale = Vector2(2, 2)

@@ -9,6 +9,7 @@ var score: int = 0
 var prev_score: int = 0
 var voiceline_active = false
 var voiceline_queue = []
+var player_safe = false
 
 var current_level_root: Node = null
 
@@ -50,6 +51,8 @@ func _process(_delta: float) -> void:
 # --------------------
 
 func _load_level(world_number: int, level_number: int, first_load: bool, reset_score: bool) -> void:
+	# Remove immunity
+	player_safe = false
 	# Prevent pausing during loading
 	Global.can_pause = false
 	
@@ -159,14 +162,25 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 			elif Global.disagreed_diff_changes == 2:
 				voiceline_queue.append(["Adaptive Difficulty is in the Speedrun/Assist Features of the settings menu.", 2.5])
 				voiceline_queue.append(["Just turn it off...", 1])
-			else:
+			elif Global.disagreed_diff_changes == 3:
 				voiceline_queue.append(["TURN.", 0.5])
 				voiceline_queue.append(["OFF.", 0.5])
 				voiceline_queue.append(["ADAPTIVE.", 0.5])
 				voiceline_queue.append(["DIFFICULTY!!", 1])
 		elif Global.deaths_since_change < 3:
-			voiceline_queue.append(["Already changing the difficulty?", 1.5])
-			voiceline_queue.append(["You should at least have several good attempts before switching so quickly. Jeez.", 3])
+			Global.quick_diff_changes += 1
+			if Global.quick_diff_changes == 1:
+				voiceline_queue.append(["Already changing the difficulty?", 1.5])
+				voiceline_queue.append(["You should at least have several good attempts before switching so quickly. Jeez.", 3])
+			elif Global.quick_diff_changes == 2:
+				voiceline_queue.append(["Just go with it.", 1])
+				voiceline_queue.append(["Please. For my sanity.", 2])
+				voiceline_queue.append(["Or, well, our sanity...", 2])
+			elif Global.quick_diff_changes == 3:
+				voiceline_queue.append(["I'm starting to regret giving you access to the difficulty settings...", 3.5])
+			elif Global.quick_diff_changes == 4:
+				voiceline_queue.append(["Oh boy.", 1])
+				voiceline_queue.append(["Here we go again...", 1.5])
 		elif Global.difficulty == 0:
 			Global.switched_to_hard += 1
 			if Global.switched_to_hard == 1:
@@ -174,10 +188,10 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 				voiceline_queue.append(["I'm pretty sure you can handle Extra Hard at least.", 2])
 				voiceline_queue.append(["...Well, maybe.", 2])
 			elif Global.switched_to_hard == 2:
-				voiceline_queue.append(["Really sticking to the bottom, aren't you?", 1.5])
+				voiceline_queue.append(["Really sticking to the bottom, aren't you?", 2])
 				voiceline_queue.append(["Are you a speedrunner?", 1])
 				voiceline_queue.append(["Cause if you didn't know, there's speedrun options in the settings menu.", 2.5])
-			else:
+			elif Global.switched_to_hard == 3:
 				voiceline_queue.append(["Huh.", 0.5])
 		elif Global.difficulty == 3:
 			Global.switched_to_extreme += 1
@@ -185,12 +199,17 @@ func _load_level(world_number: int, level_number: int, first_load: bool, reset_s
 				voiceline_queue.append(["Extreme, huh?", 1])
 				voiceline_queue.append(["If you're sure that you can handle it, then go ahead...", 2.5])
 			elif Global.switched_to_extreme == 2:
-				voiceline_queue.append(["A spicy choice. Well, good luck then.", 2])
-			else:
+				voiceline_queue.append(["A spicy choice.", 1])
+				voiceline_queue.append(["Well, good luck then.", 1.5])
+			elif Global.switched_to_extreme == 3:
 				voiceline_queue.append(["Interesting...", 1])
 		else:
-			voiceline_queue.append(["Oh? You changed the difficulty yourself.", 1.5])
-			voiceline_queue.append(["Well, if you think it fits you then go ahead.", 2])
+			Global.normal_diff_changes += 1
+			if Global.normal_diff_changes == 1:
+				voiceline_queue.append(["Oh? You changed the difficulty yourself.", 1.5])
+				voiceline_queue.append(["Well, if you think it fits you then go ahead.", 2])
+			elif Global.normal_diff_changes == 2:
+				voiceline_queue.append(["Looks like someone knows their limits...", 2])
 		Global.difficulty_changed = false
 		Global.deaths_since_change = 0
 	# Fade in
@@ -326,6 +345,8 @@ func _on_secret_exit_body_entered(body: Node2D) -> void:
 			await _load_level(Global.world, Global.level, false, false)
 
 func _on_player_died(body, voicelines) -> void:
+	if player_safe:
+		return
 	body.die()
 	if Global.deaths_since_change < 3:
 		Global.domainus_diff_changed = false
@@ -353,6 +374,7 @@ func _on_player_died(body, voicelines) -> void:
 			voiceline_queue.append([line[0], line[1]])
 
 func _on_boss_defeated() -> void:
+	player_safe = true
 	bgm_player.stream = load("res://assets/audio/music/boss_victory.ogg")
 	bgm_player.play()
 	for i in range(5):

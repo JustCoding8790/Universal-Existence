@@ -6,7 +6,7 @@ extends Node
 var difficulty = 2
 var can_pause = false
 var world: int = 1	# implement different worlds later
-var level: int = 1
+var level: int = 0
 var secret_letter = ""
 var secret_letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 
@@ -41,6 +41,8 @@ var switched_to_hard = 0
 var switched_to_extreme = 0
 var deaths_since_change = 0
 var disagreed_diff_changes = 0
+var quick_diff_changes = 0
+var normal_diff_changes = 0
 
 var difficulty_changed = false	# if chosen by player
 var domainus_diff_changed = false	# if done by Domainus/Adaptive Difficulty
